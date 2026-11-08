@@ -106,6 +106,7 @@ std::shared_ptr<HintTracker::HintTrackerWindow> mHintTrackerWindow;
 std::shared_ptr<ItemTrackerSettingsWindow> mItemTrackerSettingsWindow;
 std::shared_ptr<ItemTrackerWindow> mItemTrackerWindow;
 std::shared_ptr<LogicTrackerWindow> mLogicTrackerWindow;
+std::shared_ptr<LogicTrackerUserGuideWindow> mLogicTrackerUserGuideWindow;
 std::shared_ptr<TimeSplits::TimesplitsWindow> mTimeSplitsWindow;
 std::shared_ptr<TimeSplits::TimesplitsSettingsWindow> mTimeSplitSettingsWindow;
 std::shared_ptr<PlandomizerWindow> mPlandomizerWindow;
@@ -257,6 +258,9 @@ void SetupGuiElements() {
     gui->AddGuiWindow(mItemTrackerSettingsWindow);
     mLogicTrackerWindow = std::make_shared<LogicTrackerWindow>(CVAR_WINDOW("LogicTrackerEnabled"), "Logic Tracker");
     gui->AddGuiWindow(mLogicTrackerWindow);
+    mLogicTrackerUserGuideWindow = std::make_shared<LogicTrackerUserGuideWindow>(
+        CVAR_WINDOW("LogicTrackerUserGuide"), "Logic Tracker User Guide", ImVec2(780, 650));
+    gui->AddGuiWindow(mLogicTrackerUserGuideWindow);
 
     mTimeSplitsWindow =
         std::make_shared<TimeSplits::TimesplitsWindow>(CVAR_WINDOW("TimeSplits"), "Time Splits", ImVec2(450, 660));
@@ -283,6 +287,7 @@ void Destroy() {
     mNotificationWindow = nullptr;
     mModalWindow = nullptr;
     mLogicTrackerWindow = nullptr;
+    mLogicTrackerUserGuideWindow = nullptr;
     mItemTrackerWindow = nullptr;
     mItemTrackerSettingsWindow = nullptr;
     mEntranceTrackerWindow = nullptr;

@@ -2593,14 +2593,14 @@ void CheckTrackerSettingsWindow::DrawElement() {
         SohGui::GetSohMenu()->MenuDrawItem(checkAvailabilityWidget, THEME_COLOR);
         ImGui::EndDisabled();
 
-        SohGui::GetSohMenu()->MenuDrawItem(showLogicWidget, ImGui::GetContentRegionAvail().x, THEME_COLOR);
+        SohGui::GetSohMenu()->MenuDrawItem(showLogicWidget, THEME_COLOR);
         ImGui::SameLine();
         auto userGuideOptions = UIWidgets::ButtonOptions()
                                     .Size(UIWidgets::Sizes::Inline)
                                     .Color(THEME_COLOR)
                                     .Tooltip("Open the Logic Tracker user guide and examples.");
         if (UIWidgets::Button("User Guide", userGuideOptions)) {
-            auto window = Ship::Context::GetInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker User Guide");
+            auto window = Ship::Context::GetRawInstance()->GetWindow()->GetGui()->GetGuiWindow("Logic Tracker User Guide");
             window->Show();
             ImGui::SetWindowFocus(window->GetName().c_str());
         }
@@ -2753,7 +2753,6 @@ void RegisterCheckTrackerWidgets() {
             if (!enableAvailableChecks) {
                 CVarSetInteger(CVAR_TRACKER_CHECK("ShowLogic"), 0);
                 showLogicButton = false;
-                Ship::Context::GetInstance()->GetWindow()->GetGui()->SaveConsoleVariablesNextFrame();
             }
             RecalculateAvailableChecks();
         });
@@ -2771,7 +2770,7 @@ void RegisterCheckTrackerWidgets() {
             if (info.options->disabled && CVarGetInteger(info.cVar, 0)) {
                 CVarSetInteger(info.cVar, 0);
                 showLogicButton = false;
-                Ship::Context::GetInstance()->GetWindow()->GetGui()->SaveConsoleVariablesNextFrame();
+                Ship::Context::GetRawInstance()->GetWindow()->GetGui()->SaveConsoleVariablesNextFrame();
             }
         });
     SohGui::GetSohMenu()->AddSearchWidget({ showLogicWidget, "Randomizer", "Check Tracker", "General Settings" });
